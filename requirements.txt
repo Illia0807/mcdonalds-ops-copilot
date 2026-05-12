@@ -1,0 +1,5 @@
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+polars>=0.20,<1.0
+numpy>=1.26,<3.0
+pandas>=2.2,<3.0   # used only for pd.date_range timestamp spine generation
