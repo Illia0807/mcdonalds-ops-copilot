@@ -1,7 +1,7 @@
 import streamlit as st
 
 def inject_mcd_styles():
-    """Injecting McDonald's brand styles and RTL support."""
+    """Injecting McDonald's brand styles and strict RTL support for Hebrew components."""
     st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
@@ -34,6 +34,23 @@ def inject_mcd_styles():
     }
     
     hr.mcd { border: none; border-top: 2px solid var(--mcd-yellow); margin: 20px 0; }
+
+    /* ── STYLES FOR INTERACTIVE RTL CHAT ── */
+    [data-testid="stChatMessage"], [data-testid="stChatMessageContent"] {
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    
+    [data-testid="stChatInput"] textarea {
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        direction: rtl !important;
+    }
+    
+    .stSpinner { direction: rtl !important; }
     </style>
     """, unsafe_allow_html=True)
 

@@ -63,9 +63,18 @@ class AppSettings(BaseSettings):
     version: str = "0.1.0"
     debug: bool = False
 
+    # Имя поля в классе остается таким
+    groq_api_key: str = Field(default="", description="API Key for Groq LLM")
+
     generator: GeneratorSettings = Field(default_factory=GeneratorSettings)
 
-    model_config = {"env_prefix": "OPS_APP_"}
+    # ОБНОВЛЕННЫЙ КОНФИГ
+    model_config = {
+        "env_prefix": "OPS_APP_",
+        "env_file": ".env",      # Указываем явно, что нужно читать .env
+        "env_file_encoding": "utf-8",
+        "extra": "ignore"        # Чтобы не падал, если в .env есть лишние поля
+    }
 
 
 # ---------------------------------------------------------------------------
